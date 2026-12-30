@@ -1,0 +1,60 @@
+{
+  "id": "ono_anna",
+  "display_name": "Ono Anna",
+  "source_model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "source_speaker": "ono_anna",
+  "dialect": false,
+  "license": "Apache-2.0",
+  "mode": "icl",
+  "language": "ru",
+  "ref_text": "Привет! Я очень рада тебя слышать. Сегодня хорошая погода, и мы можем спокойно поговорить о наших планах на вечер.",
+  "t_frames": 142,
+  "supported_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "tested_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "files": {
+    "spk": {
+      "path": "ref.spk",
+      "bytes": 8192,
+      "sha256": "3bf3fac740d75a06e2e2ae80ddaf1b00d11be1c884943e00ebc62c18f628a853"
+    },
+    "rvq": {
+      "path": "ref.rvq",
+      "bytes": 3124,
+      "sha256": "32ca232cce6e1aecbe522136213ea9dac3c60a1c165c2f7e2b752cc5415956d4"
+    },
+    "txt": {
+      "path": "ref.txt",
+      "bytes": 206,
+      "sha256": "20cf42214ac6d3e6a86748f39f8a619e62fc3892dd7a44c10cabb08aa5b287f4"
+    }
+  },
+  "format": {
+    "spk": "raw little-endian float32[2048]",
+    "rvq": "flat codes packed at 11 bits LSB-first, [K=16, T] row-major"
+  },
+  "provenance": "Reference audio generated from the official Qwen3-TTS-1.7B-CustomVoice speaker 'ono_anna' with a Russian prompt; profile extracted with qt_extract_voice_ref on the Base+RU-Stress Q8_0 model via chatvoice-tts-host."
+}

@@ -1,0 +1,121 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "chatvoice" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    runs {
+        client {
+            if (project.hasProperty("cvQuickPlay")) {
+                programArgs "--quickPlaySingleplayer", project.property("cvQuickPlay").toString()
+            }
+            if (project.hasProperty("cvTestOnJoin")) {
+                vmArgs "-Dchatvoice.testOnJoin=true"
+            }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+}
+
+// Shared Java 8 code (common-core + Java IPC client) is compiled with
+// --release 8 into its own directory and embedded at the root of the mod jar.
+// It has no Minecraft/Fabric dependencies. Mixin/mod code stays Java 25.
+def sharedClassesDir = layout.buildDirectory.dir("shared-classes")
+
+tasks.register("compileSharedJava8", JavaCompile) {
+    source = files(
+        "../../common-core/src/main/java",
+        "../../native/ipc-client/java/src/main/java"
+    )
+    classpath = files()
+    destinationDirectory.set(sharedClassesDir)
+    options.release = 8
+    options.encoding = "UTF-8"
+}
+
+sourceSets {
+    client {
+        compileClasspath += files(sharedClassesDir)
+        runtimeClasspath += files(sharedClassesDir)
+    }
+}
+
+tasks.named("compileClientJava") {
+    dependsOn(tasks.named("compileSharedJava8"))
+}
+
+def audioLibs = [
+        file("libs/jlayer-1.0.1.4.jar"),
+        file("libs/mp3spi-1.9.5.4.jar"),
+        file("libs/tritonus-share-0.3.7.4.jar"),
+        file("libs/soundlibs-jorbis-0.0.17.4.jar"),
+        file("libs/concentus-1.0.2.jar"),
+        file("libs/jflac-codec-1.5.2.jar"),
+]
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "com.terraformersmc:modmenu:21.0.3"
+    implementation files(audioLibs)
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("fabric.mod.json") {
+        expand "version": version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+}
+
+tasks.named("compileJava") {
+    options.release = 25
+}
+tasks.named("compileClientJava") {
+    options.release = 25
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(sharedClassesDir)
+    from({ audioLibs.collect { zipTree(it) } }) {
+        exclude "META-INF/**"
+    }
+    def projectName = project.name
+    inputs.property "projectName", projectName
+    inputs.files(audioLibs)
+    from("../../LICENSE") {
+        rename { "${it}_$projectName" }
+    }
+}

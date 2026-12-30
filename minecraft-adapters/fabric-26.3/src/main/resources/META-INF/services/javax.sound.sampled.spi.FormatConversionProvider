@@ -1,0 +1,2 @@
+javazoom.spi.mpeg.sampled.convert.MpegFormatConversionProvider
+org.jflac.sound.spi.FlacFormatConversionProvider

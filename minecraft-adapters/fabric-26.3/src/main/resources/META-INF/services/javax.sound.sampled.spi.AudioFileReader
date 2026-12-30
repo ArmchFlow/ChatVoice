@@ -1,0 +1,2 @@
+javazoom.spi.mpeg.sampled.file.MpegAudioFileReader
+org.jflac.sound.spi.FlacAudioFileReader

@@ -1,0 +1,60 @@
+{
+  "id": "serena",
+  "display_name": "Serena",
+  "source_model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "source_speaker": "serena",
+  "dialect": false,
+  "license": "Apache-2.0",
+  "mode": "icl",
+  "language": "ru",
+  "ref_text": "Привет! Я очень рада тебя слышать. Сегодня хорошая погода, и мы можем спокойно поговорить о наших планах на вечер.",
+  "t_frames": 93,
+  "supported_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "tested_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "files": {
+    "spk": {
+      "path": "ref.spk",
+      "bytes": 8192,
+      "sha256": "54b3590be1ff740d0d7c921e300fcf92e033302a973f4acfb6645364c7127244"
+    },
+    "rvq": {
+      "path": "ref.rvq",
+      "bytes": 2046,
+      "sha256": "bd3aa3ded3db1894a06805a4c4421600370c11064ba0d135ff88d5432f2dca81"
+    },
+    "txt": {
+      "path": "ref.txt",
+      "bytes": 206,
+      "sha256": "20cf42214ac6d3e6a86748f39f8a619e62fc3892dd7a44c10cabb08aa5b287f4"
+    }
+  },
+  "format": {
+    "spk": "raw little-endian float32[2048]",
+    "rvq": "flat codes packed at 11 bits LSB-first, [K=16, T] row-major"
+  },
+  "provenance": "Reference audio generated from the official Qwen3-TTS-1.7B-CustomVoice speaker 'serena' with a Russian prompt; profile extracted with qt_extract_voice_ref on the Base+RU-Stress Q8_0 model via chatvoice-tts-host."
+}

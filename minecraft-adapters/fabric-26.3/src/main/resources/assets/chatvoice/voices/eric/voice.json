@@ -1,0 +1,60 @@
+{
+  "id": "eric",
+  "display_name": "Eric",
+  "source_model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "source_speaker": "eric",
+  "dialect": true,
+  "license": "Apache-2.0",
+  "mode": "icl",
+  "language": "ru",
+  "ref_text": "Привет! Я очень рада тебя слышать. Сегодня хорошая погода, и мы можем спокойно поговорить о наших планах на вечер.",
+  "t_frames": 104,
+  "supported_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "tested_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "files": {
+    "spk": {
+      "path": "ref.spk",
+      "bytes": 8192,
+      "sha256": "1566852df748a1f21bfa30459dc2db4ca5a1fca87db5485d2709fe2c4f722713"
+    },
+    "rvq": {
+      "path": "ref.rvq",
+      "bytes": 2288,
+      "sha256": "adc6bcfcc6d00be646c14bdde59a02d88a99d1cd3df74bd41ad7cad898a255ec"
+    },
+    "txt": {
+      "path": "ref.txt",
+      "bytes": 206,
+      "sha256": "20cf42214ac6d3e6a86748f39f8a619e62fc3892dd7a44c10cabb08aa5b287f4"
+    }
+  },
+  "format": {
+    "spk": "raw little-endian float32[2048]",
+    "rvq": "flat codes packed at 11 bits LSB-first, [K=16, T] row-major"
+  },
+  "provenance": "Reference audio generated from the official Qwen3-TTS-1.7B-CustomVoice speaker 'eric' with a Russian prompt; profile extracted with qt_extract_voice_ref on the Base+RU-Stress Q8_0 model via chatvoice-tts-host with 0.5 s of trailing reference silence (early-EOS mitigation, default built-in profile since 2026-12-26)."
+}

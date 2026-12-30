@@ -1,0 +1,60 @@
+{
+  "id": "sohee",
+  "display_name": "Sohee",
+  "source_model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "source_speaker": "sohee",
+  "dialect": false,
+  "license": "Apache-2.0",
+  "mode": "icl",
+  "language": "ru",
+  "ref_text": "Привет! Я очень рада тебя слышать. Сегодня хорошая погода, и мы можем спокойно поговорить о наших планах на вечер.",
+  "t_frames": 116,
+  "supported_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "tested_languages": [
+    "russian",
+    "english",
+    "auto",
+    "german",
+    "french",
+    "spanish",
+    "italian",
+    "portuguese",
+    "japanese",
+    "korean",
+    "chinese"
+  ],
+  "files": {
+    "spk": {
+      "path": "ref.spk",
+      "bytes": 8192,
+      "sha256": "564a8021b94d482efb35629bed819225758dff96146b18efee4ee81925dc3159"
+    },
+    "rvq": {
+      "path": "ref.rvq",
+      "bytes": 2552,
+      "sha256": "4127488b77e072bdc7b8665dbfa46ac0c415986b943b3301d7541299739de8a5"
+    },
+    "txt": {
+      "path": "ref.txt",
+      "bytes": 206,
+      "sha256": "20cf42214ac6d3e6a86748f39f8a619e62fc3892dd7a44c10cabb08aa5b287f4"
+    }
+  },
+  "format": {
+    "spk": "raw little-endian float32[2048]",
+    "rvq": "flat codes packed at 11 bits LSB-first, [K=16, T] row-major"
+  },
+  "provenance": "Reference audio generated from the official Qwen3-TTS-1.7B-CustomVoice speaker 'sohee' with a Russian prompt; profile extracted with qt_extract_voice_ref on the Base+RU-Stress Q8_0 model via chatvoice-tts-host with 0.5 s of trailing reference silence (early-EOS mitigation, default built-in profile since 2026-12-26)."
+}

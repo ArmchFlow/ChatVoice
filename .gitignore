@@ -1,0 +1,48 @@
+﻿# Build outputs and native artifacts
+native/tts-host/build/
+native/ipc-client/build/
+native/ipc-client/java/build/
+**/build/
+.gradle/
+!native/third_party/**/build/
+
+# Local Minecraft run directories and downloaded runtimes/models
+run/
+.minecraft/
+models/
+*.gguf
+*.safetensors
+
+# Test logs, temp files, bytecode caches
+tests/logs/
+tests/tmp/
+tests/results/
+__pycache__/
+*.pyc
+*.class
+
+# Internal working notes and storefront descriptions (local only)
+internal/
+store/
+release/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.vs/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.exp
+*.bak
+*.orig
+*.rej
+Thumbs.db
+desktop.ini
+
+# Local logs
+*.log
+

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "chatvoice",
+  "version": "${version}",
+  "name": "ChatVoice",
+  "description": "Give every player on your server a voice of their own. ChatVoice is a client-side text-to-speech mod for Minecraft chat powered by a local Qwen3-TTS model: create custom voices from short recordings in Voice Studio, pick from nine built-in voices, assign different voices and volumes to players, and keep all synthesis on your PC.",
+  "authors": [
+    "Armch_Flow"
+  ],
+  "contact": {
+    "homepage": "https://github.com/ArmchFlow/ChatVoice",
+    "sources": "https://github.com/ArmchFlow/ChatVoice",
+    "issues": "https://github.com/ArmchFlow/ChatVoice/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/chatvoice/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.chatvoice.fabric.ChatVoiceModClient"
+    ],
+    "modmenu": [
+      "dev.chatvoice.fabric.compat.ModMenuCompat"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "chatvoice.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
