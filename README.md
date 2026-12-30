@@ -1,5 +1,7 @@
 **Русский** | [English](README_EN.md)
 
+<p align="center"><img src="icon.png" width="128" height="128" alt="ChatVoice icon"></p>
+
 # ChatVoice
 
 **Локальная озвучка чата Minecraft голосами, которые выбираете вы.** ChatVoice — клиентский

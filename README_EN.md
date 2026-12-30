@@ -1,5 +1,7 @@
 [Русский](README.md) | **English**
 
+<p align="center"><img src="icon.png" width="128" height="128" alt="ChatVoice icon"></p>
+
 # ChatVoice
 
 **Give every player a voice of their own.** ChatVoice is a client-side Fabric mod for Minecraft
